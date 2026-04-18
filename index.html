@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmpathX AI | Unified Conversational Care</title>
+    <meta name="description" content="EmpathX AI: Advanced specialized emotional and physical health support chatbot. Powered by Emora and Physio agents.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- AI Neural Sanctuary Initialization (Hidden) -->
+    <div id="ai-loader" class="ai-loader-overlay" style="display: none;">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <h2>EmpathX AI</h2>
+            <p id="loader-status">Preparing your private sanctuary...</p>
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <p class="loader-note">Optimizing your experience for maximum performance</p>
+        </div>
+    </div>
+
+    <main id="app">
+        <!-- Main Chat Interface -->
+        <section class="chat-container">
+            <header class="chat-header">
+                <div class="brand">
+                    <div class="logo-icon">E</div>
+                    <h1>EmpathX AI</h1>
+                </div>
+                <div class="header-right">
+                    <div id="user-profile" class="user-profile" style="display: none;">
+                        <span id="user-name-display" class="user-name">User</span>
+                        <div class="user-avatar">?</div>
+                    </div>
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        <span id="system-status">System Online</span>
+                    </div>
+                </div>
+            </header>
+
+            <div id="messages-list" class="messages-list">
+                <!-- Messages will be injected here -->
+            </div>
+
+            <div class="chat-input-area">
+                <div class="input-wrapper">
+                    <input type="text" id="user-input" placeholder="Type how you feel (e.g., 'I feel anxious' or 'My head hurts')..." autocomplete="off">
+                </div>
+                <button id="send-btn" class="send-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Live Analysis Sidebar -->
+        <aside class="analysis-sidebar">
+            <div class="sidebar-section">
+                <h3>Current Context</h3>
+                <div class="data-card">
+                    <div class="stat-row">
+                        <span class="stat-label">Active Agent</span>
+                        <span id="active-agent-val" class="stat-value">Standby</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Sentiment</span>
+                        <span id="sentiment-val" class="stat-value">Neutral</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Health Analysis</h3>
+                <div class="data-card">
+                    <div class="stat-row">
+                        <span class="stat-label">Emotional State</span>
+                        <span id="emo-state-val" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Mental Risk</span>
+                        <span id="mental-risk-val" class="severity-pill">Low</span>
+                    </div>
+                </div>
+                <div class="data-card" style="margin-top: 12px;">
+                    <div class="stat-row">
+                        <span class="stat-label">Symptoms</span>
+                        <span id="symptoms-list" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Physical Risk</span>
+                        <span id="physical-risk-val" class="severity-pill">Low</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Triage Recommendation</h3>
+                <div id="triage-suggestion" class="triage-box">
+                    <p>Awaiting analysis...</p>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Emergency Support</h3>
+                <div class="sos-card">
+                    <p>Facing a crisis? Get immediate help.</p>
+                    <button id="sos-btn" class="sos-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        Get SOS Assistance
+                    </button>
+                </div>
+            </div>
+
+            <div class="disclaimer">
+                <p><strong>Safety Disclaimer:</strong> This is not medical advice. 
+                <br><br>
+                For emergencies, contact your local SOS services immediately.</p>
+            </div>
+        </aside>
+    </main>
+
+    <!-- SOS Modal -->
+    <div id="sos-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content sos-modal">
+            <div class="modal-header">
+                <h2>🚨 Emergency Assistance</h2>
+                <button id="close-sos" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="emergency-guide">If you or someone else is in immediate danger, please use these contacts right now:</p>
+                
+                <div class="emergency-grid">
+                    <div class="emergency-item">
+                        <h4>Global Emergency</h4>
+                        <a href="tel:911" class="emergency-link">911 / 112</a>
+                        <p>Immediate police or medical response.</p>
+                    </div>
+                    <div class="emergency-item">
+                        <h4>Crisis Hotline</h4>
+                        <a href="tel:988" class="emergency-link">988</a>
+                        <p>Suicide & Crisis Lifeline (24/7 Support).</p>
+                    </div>
+                </div>
+
+                <div class="safety-steps">
+                    <h4>Direct Steps:</h4>
+                    <ul>
+                        <li>Stay where you are and remain calm.</li>
+                        <li>Contact a trusted friend or family member.</li>
+                        <li>If at home, leave the door unlocked for responders.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="empathx_engine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
